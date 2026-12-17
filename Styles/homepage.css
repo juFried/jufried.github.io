@@ -3,9 +3,9 @@
     text-decoration: underline;
 }
 
-/* Home Content */
+/*** Home Content ***/
 
-/* About Me */
+/** About Me **/
 
 /* Desktop */
 @media screen and (min-width: 1001px) {
@@ -18,19 +18,132 @@
     }
 }
 
+@media screen and (max-width: 1000px) {
+    #about-me-image {
+        width: 67%; /* nice */
+        max-width: 600px;
+        height: 5%;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
 #resume {
     width: 20%;
 }
 
-/* Hobbies */
-#hobbies-image {
-    width: 80%;
-    max-width: 700px;
-    height: 80%;
-    padding-bottom: 20px;
-    padding-left: 30px;
-    padding-right: 30px;
+
+
+/** Hobbies **/
+
+/* Desktop */
+@media screen and (min-width: 1001px) {
+    #slider {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 700px;
+        max-width: 100%;
+        height: 500px;
+        margin-right: 30px;
+        background: black;
+    }
+
+    #hobbies-image {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        padding: 3px;
+        object-fit: contain;
+        transition: opacity 0.3s ease;
+    }
 }
+
+/* Mobile */
+@media screen and (max-width: 1000px) {
+    #hobbies-text {
+        padding-bottom: 10px;
+    }
+
+    #slider {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 95vw;
+        height: 400px;
+        padding: 5px;
+        background: black;
+    }
+
+    #hobbies-image {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        display: block;
+        object-fit: contain;
+        transition: opacity 0.3s ease;
+    }
+
+}
+
+#hobbies-image.fade {
+    opacity: 0;
+}
+
+.arrow {
+    position: absolute;
+    top: calc((100% - 80px) / 2);
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#prev { left: 8px; }
+#next { right: 8px; }
+
+#thumbs {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#thumbs img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    background: black;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 4px;
+    cursor: pointer;
+    animation: thumb-fade 0.3s ease;
+    transition: border-color 0.2s, opacity 0.2s;
+}
+
+#thumbs img:hover {
+    opacity: 0.8;
+}
+
+#thumbs img.current {
+    width: 64px;
+    height: 64px;
+    border-color: white;
+}
+
+@keyframes thumb-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
 
 
 /*Mobile*/
@@ -46,18 +159,5 @@
 
     .text-chunk iframe {
         width: 100%;
-    }
-    
-    #hobbies-image {
-        padding-top: 20px;
-        width: 100vw;
-    }
-
-    #about-me-image {
-        width: 67%; /* nice */
-        max-width: 600px;
-        height: 5%;
-        padding-left: 30px;
-        padding-right: 30px;
     }
 }

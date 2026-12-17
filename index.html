@@ -55,9 +55,10 @@
                                 <br />
                                 <br /><br>
                                 <div id="about-me-text">
-                                    I am a sophomore undergraduate at Tufts University in the
-                                    School of Engineering. My interests lie in theoretical
-                                    physics and pure mathematics. I also am interested in learning about algorithms,
+                                    I am a junior undergraduate at Tufts University studying
+                                    abroad this year at the University of Oxford. 
+                                    My interests lie in theoretical physics and pure mathematics. 
+                                    I also am interested in learning about algorithms,
                                     especially as they apply to Machine Learning and Simulation.
                                     <br>
                                     <br>
@@ -108,11 +109,16 @@
                                     <a href="https://justinchess.com/" class="link">here</a>.
                                 </div>                             
                             </section>
-                            <img
-                                src="/Resources/Collage.png"
-                                id="hobbies-image"
-                                alt="Justin Chess"
-                            />
+                            
+                            <div id="slider">
+                                <button onclick="go(-1)" id="prev" class="arrow">&#10094;</button>
+                                <img id="hobbies-image" alt="Hobbies" />
+                                <button onclick="go(1)" id="next" class="arrow">&#10095;</button>
+                                <div id="thumbs"></div>
+                            </div>
+
+
+
                         </section>
                     </section>
                     <div style="font-size:12px;padding-left: 2vw;">Note: I made this website from scratch using HTML and CSS</div>
@@ -122,5 +128,7 @@
                 <div id="footer"></div>
             </section>
         </main>
+    
+        <script src="/Styles/script.js"></script>
     </body>
 </html>
